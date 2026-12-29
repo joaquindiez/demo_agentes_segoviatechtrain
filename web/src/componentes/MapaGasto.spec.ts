@@ -62,6 +62,41 @@ describe('MapaGasto', () => {
     wrapper.unmount()
   })
 
+  it('vuelve a encuadrar el municipio al cambiar de tamaño si nadie ha movido el mapa', () => {
+    const { wrapper, mapa } = montarMapa()
+    mapa.fitBounds.mockClear()
+
+    // MapLibre también emite movestart, sin originalEvent, en sus propios cambios de tamaño.
+    mapa.fire('movestart', {})
+    mapa.fire('resize', {})
+    mapa.fire('movestart', {})
+    mapa.fire('resize', {})
+
+    expect(mapa.fitBounds).toHaveBeenCalledTimes(2)
+    expect(mapa.fitBounds).toHaveBeenLastCalledWith(ENCUADRE_MUNICIPAL, { padding: 24, duration: 0 })
+    wrapper.unmount()
+  })
+
+  it('respeta la vista al cambiar de tamaño cuando la persona ha movido el mapa', () => {
+    const { wrapper, mapa } = montarMapa()
+    mapa.fitBounds.mockClear()
+
+    mapa.fire('movestart', { originalEvent: new MouseEvent('mousemove') })
+    mapa.fire('resize', {})
+
+    expect(mapa.fitBounds).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
+  it('pinta las zonas opacas para que sus colores coincidan con la leyenda', () => {
+    const { wrapper, mapa } = montarMapa()
+
+    expect(mapa.capas.find((capa) => capa.id === 'zonas-con-gasto')).toMatchObject({
+      paint: { 'fill-opacity': 1 },
+    })
+    wrapper.unmount()
+  })
+
   it('emite la zona elegida en el mapa y actualiza la selección de la fuente', async () => {
     const { wrapper, mapa } = montarMapa()
 

@@ -24,7 +24,9 @@ const emit = defineEmits<{ seleccionar: [codigoPostal: string] }>()
 const contenedor = ref<HTMLElement>()
 let mapa: MapaMapLibre | undefined
 let capasListas = false
+let movidoPorLaPersona = false
 
+const OPCIONES_ENCUADRE = { padding: 24, duration: 0 }
 const capasInteractivas = ['zonas-con-gasto', 'zona-sin-datos'] as const
 
 onMounted(() => {
@@ -46,7 +48,7 @@ onMounted(() => {
       ],
     },
     bounds: ENCUADRE_MUNICIPAL,
-    fitBoundsOptions: { padding: 24 },
+    fitBoundsOptions: OPCIONES_ENCUADRE,
     attributionControl: false,
     dragRotate: false,
     pitchWithRotate: false,
@@ -91,7 +93,7 @@ function prepararCapas(): void {
     filter: ['!=', ['get', 'importe'], null] as FilterSpecification,
     paint: {
       'fill-color': expresionColorGasto(props.zonas),
-      'fill-opacity': 0.8,
+      'fill-opacity': 1,
     },
   })
   mapa.addLayer({
@@ -133,7 +135,14 @@ function prepararCapas(): void {
       'line-width': 2,
     },
   })
-  mapa.fitBounds(ENCUADRE_MUNICIPAL, { padding: 24, duration: 0 })
+  encuadrarMunicipio()
+  mapa.on('movestart', (evento) => {
+    // Solo los gestos, el teclado y los botones de zoom incluyen el evento original.
+    if (evento.originalEvent) movidoPorLaPersona = true
+  })
+  mapa.on('resize', () => {
+    if (!movidoPorLaPersona) encuadrarMunicipio()
+  })
 
   capasInteractivas.forEach((capa) => {
     mapa?.on('click', capa, seleccionarDesdeMapa)
@@ -145,6 +154,10 @@ function prepararCapas(): void {
     })
   })
   capasListas = true
+}
+
+function encuadrarMunicipio(): void {
+  mapa?.fitBounds(ENCUADRE_MUNICIPAL, OPCIONES_ENCUADRE)
 }
 
 function actualizarDatos(): void {
