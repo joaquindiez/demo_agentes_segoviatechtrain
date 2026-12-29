@@ -1,6 +1,6 @@
 # Gasto turístico de Segovia
 
-Base de la demo correspondiente a la issue #2: una aplicación Java 25 + Micronaut 5 que carga los 14.402 registros de gasto turístico en memoria, expone el resumen HTTP y sirve una página mínima Vue 3 + TypeScript.
+Aplicación Java 25 + Micronaut 5 que carga los 14.402 registros de gasto turístico en memoria, expone el resumen HTTP y sirve una web Vue 3 + TypeScript. Incluye la base de #2 y el mapa por código postal de #3.
 
 ## Arranque con Docker
 
@@ -10,7 +10,7 @@ Solo hace falta Docker con el plugin Compose:
 docker compose up
 ```
 
-El primer arranque construye la imagen, comprueba los tipos de la web, ejecuta todos los tests y después inicia Micronaut. La aplicación queda en <http://localhost:8080> y la API en <http://localhost:8080/api/resumen>.
+El primer arranque construye la imagen, ejecuta los tests de frontend y backend, comprueba los tipos de la web y después inicia Micronaut. La aplicación queda en <http://localhost:8080> y la API en <http://localhost:8080/api/resumen>.
 
 El puerto publicado se cambia con `APP_PORT`; el puerto interno sigue siendo 8080:
 
@@ -56,6 +56,12 @@ Los meses y sectores con `seleccionado=true` suman el total, igual que las zonas
 
 Los importes se calculan con `BigDecimal`, sin convertirlos a números de coma flotante en el servidor.
 
+## Mapa por código postal
+
+MapLibre dibuja las 11 geometrías postales y el límite municipal incorporados al paquete de la web. El estilo no declara teselas, fuentes, sprites ni otras URL remotas: solo fuentes GeoJSON locales. El gasto y el total se obtienen de `/api/resumen`; el navegador calcula el porcentaje de cada zona para presentarlo.
+
+La lista y el mapa comparten la zona seleccionada. La lista admite ratón, Tabulador, Enter, espacio, flechas, Inicio y Fin. La zona 40194 conserva `importe: null` y se presenta como «Sin datos», con trama diagonal y código tachado, nunca como 0 €. El contorno discontinuo y el texto «Seleccionada» hacen que la selección no dependa solo del color.
+
 ## Carga y reglas de negocio
 
 `datos-segovia/gasto_turistico.csv` se incorpora al JAR y se valida durante el arranque. La aplicación no arranca si:
@@ -81,6 +87,8 @@ Para trabajar sobre la web (Node `^22.18.0 || >=24.12.0`):
 ```sh
 cd web
 npm ci
+npm test
+npm run type-check
 npm run build
 ```
 
@@ -91,7 +99,7 @@ npm run build
 java -jar target/gasto-turistico.jar
 ```
 
-Las pruebas cubren los totales de referencia, las combinaciones de filtros, `mes` sin `anio`, la diferencia entre `null` y cero, el contrato HTTP, los errores 400 y los fallos de arranque por número de filas y claves duplicadas. Los tests de dominio cargan y calculan sin arrancar Micronaut.
+Las pruebas cubren los totales de referencia, las combinaciones de filtros, `mes` sin `anio`, la diferencia entre `null` y cero, el contrato HTTP, los errores 400 y los fallos de arranque por número de filas y claves duplicadas. Los tests de dominio cargan y calculan sin arrancar Micronaut. Las pruebas Vue/Vitest cubren el porcentaje de 40001, las 11 zonas, la selección mapa-lista, el teclado, la trama y el tratamiento de 40194 como «Sin datos».
 
 ## Compatibilidad comprobada
 

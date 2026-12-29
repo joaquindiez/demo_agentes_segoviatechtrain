@@ -26,6 +26,7 @@ function cerrar() {
 <template>
   <button
     ref="botonAbrir"
+    class="abrir"
     type="button"
     aria-haspopup="dialog"
     aria-controls="dialogo-fuentes-datos"
@@ -110,6 +111,10 @@ function cerrar() {
 <style scoped>
 button {
   font: inherit;
+}
+
+.abrir {
+  margin-top: 1.25rem;
 }
 
 dialog {
