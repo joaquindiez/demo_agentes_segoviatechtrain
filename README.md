@@ -18,14 +18,17 @@ El puerto publicado se cambia con `APP_PORT`; el puerto interno sigue siendo 808
 APP_PORT=8081 docker compose up
 ```
 
-Compose no fija nombres de contenedor. Dos copias independientes del proyecto pueden arrancar a la vez usando puertos distintos. Si se usan dos proyectos Compose desde este mismo directorio, también hay que distinguir sus nombres de proyecto:
+Compose no fija nombres de contenedor, pero deriva el nombre del proyecto del nombre del directorio, no de su ruta completa. Por tanto, dos copias situadas en directorios distintos que tengan exactamente el mismo nombre comparten el proyecto Compose por defecto: cambiar solo `APP_PORT` no basta y la segunda copia puede reemplazar los recursos de la primera. Para que ambas coexistan, usa nombres de directorio distintos o asigna un `COMPOSE_PROJECT_NAME` diferente a cada copia, además de un `APP_PORT` diferente. Esta precaución también es necesaria al lanzar dos proyectos desde un mismo directorio:
 
 ```sh
+# En ~/copias/a/demo (los dos directorios se llaman demo)
 COMPOSE_PROJECT_NAME=gasto-a APP_PORT=8081 docker compose up -d
+
+# En ~/copias/b/demo
 COMPOSE_PROJECT_NAME=gasto-b APP_PORT=8082 docker compose up -d
 ```
 
-Para detener esos dos proyectos:
+Para detener esos dos proyectos, ejecuta cada comando desde la carpeta correspondiente:
 
 ```sh
 COMPOSE_PROJECT_NAME=gasto-a APP_PORT=8081 docker compose down
