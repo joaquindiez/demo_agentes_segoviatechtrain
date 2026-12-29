@@ -5,7 +5,7 @@ WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
 COPY web/ ./
-RUN npm run test && npm run build
+RUN npm test && npm run build
 
 FROM maven:3.9.16-eclipse-temurin-25 AS application-build
 WORKDIR /application

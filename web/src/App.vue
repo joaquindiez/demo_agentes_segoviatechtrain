@@ -4,6 +4,7 @@ import FichaZona from './componentes/FichaZona.vue'
 import LeyendaGasto from './componentes/LeyendaGasto.vue'
 import ListaZonas from './componentes/ListaZonas.vue'
 import MapaGasto from './componentes/MapaGasto.vue'
+import FuentesDatos from './components/FuentesDatos.vue'
 import { anadirPorcentajes, type ResumenGasto } from './dominio/gasto'
 import { formatearImporte } from './dominio/formato'
 
@@ -53,6 +54,7 @@ onMounted(async () => {
         </aside>
       </div>
     </template>
+    <FuentesDatos />
   </main>
 </template>
 
