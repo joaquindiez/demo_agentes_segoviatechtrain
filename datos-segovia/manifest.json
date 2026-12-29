@@ -1,0 +1,1787 @@
+[
+ {
+  "archivo": "gasto_turistico.geojson",
+  "servicio": "https://services-eu1.arcgis.com/yR4Gg2FUclmSQybl/arcgis/rest/services/Gasto_reducido_Union/FeatureServer/0",
+  "registros": 14402,
+  "geometria": "esriGeometryPoint",
+  "descargado": "2026-12-29",
+  "licencia": "no declarada",
+  "campos": [
+   {
+    "nombre": "SP_ID",
+    "tipo": "String",
+    "alias": "SP_ID"
+   },
+   {
+    "nombre": "ID_CP",
+    "tipo": "Double",
+    "alias": "ID_CP"
+   },
+   {
+    "nombre": "COD_POSTAL",
+    "tipo": "String",
+    "alias": "COD_POSTAL"
+   },
+   {
+    "nombre": "ALTA_DB",
+    "tipo": "DateOnly",
+    "alias": "ALTA_DB"
+   },
+   {
+    "nombre": "COD_POSTAL_",
+    "tipo": "Double",
+    "alias": "COD_POSTAL_"
+   },
+   {
+    "nombre": "ORIG_FID",
+    "tipo": "BigInteger",
+    "alias": "ORIG_FID"
+   },
+   {
+    "nombre": "codigo_postal",
+    "tipo": "Integer",
+    "alias": "codigo_postal"
+   },
+   {
+    "nombre": "anio",
+    "tipo": "Integer",
+    "alias": "anio"
+   },
+   {
+    "nombre": "mes",
+    "tipo": "Integer",
+    "alias": "mes"
+   },
+   {
+    "nombre": "mercado",
+    "tipo": "String",
+    "alias": "mercado"
+   },
+   {
+    "nombre": "pais",
+    "tipo": "String",
+    "alias": "pais"
+   },
+   {
+    "nombre": "importe_total",
+    "tipo": "Double",
+    "alias": "importe_total"
+   },
+   {
+    "nombre": "ObjectId",
+    "tipo": "OID",
+    "alias": "ObjectId"
+   }
+  ]
+ },
+ {
+  "archivo": "codigos_postales.geojson",
+  "servicio": "https://services-eu1.arcgis.com/yR4Gg2FUclmSQybl/arcgis/rest/services/DistritosPostales/FeatureServer/0",
+  "registros": 11,
+  "geometria": "esriGeometryPolygon",
+  "descargado": "2026-12-29",
+  "licencia": "no declarada",
+  "campos": [
+   {
+    "nombre": "OBJECTID",
+    "tipo": "OID",
+    "alias": "OBJECTID"
+   },
+   {
+    "nombre": "SP_ID",
+    "tipo": "String",
+    "alias": "SP_ID"
+   },
+   {
+    "nombre": "ID_CP",
+    "tipo": "Double",
+    "alias": "ID_CP"
+   },
+   {
+    "nombre": "COD_POSTAL",
+    "tipo": "String",
+    "alias": "COD_POSTAL"
+   },
+   {
+    "nombre": "ALTA_DB",
+    "tipo": "DateOnly",
+    "alias": "ALTA_DB"
+   },
+   {
+    "nombre": "COD_POSTAL_",
+    "tipo": "Double",
+    "alias": "COD_POSTAL_"
+   },
+   {
+    "nombre": "Shape__Area",
+    "tipo": "Double",
+    "alias": "Shape__Area"
+   },
+   {
+    "nombre": "Shape__Length",
+    "tipo": "Double",
+    "alias": "Shape__Length"
+   }
+  ]
+ },
+ {
+  "archivo": "lugares_interes.geojson",
+  "servicio": "https://services-eu1.arcgis.com/yR4Gg2FUclmSQybl/arcgis/rest/services/BTN_Segovia/FeatureServer/0",
+  "registros": 775,
+  "geometria": "esriGeometryPoint",
+  "descargado": "2026-12-29",
+  "licencia": "no declarada",
+  "campos": [
+   {
+    "nombre": "OBJECTID",
+    "tipo": "OID",
+    "alias": "OBJECTID"
+   },
+   {
+    "nombre": "ID",
+    "tipo": "BigInteger",
+    "alias": "ID"
+   },
+   {
+    "nombre": "ID_IGN",
+    "tipo": "BigInteger",
+    "alias": "ID_IGN"
+   },
+   {
+    "nombre": "ID_NG",
+    "tipo": "Double",
+    "alias": "ID_NG"
+   },
+   {
+    "nombre": "NOMBRE",
+    "tipo": "String",
+    "alias": "NOMBRE"
+   },
+   {
+    "nombre": "ETIQUETA",
+    "tipo": "String",
+    "alias": "ETIQUETA"
+   },
+   {
+    "nombre": "CODIGO",
+    "tipo": "String",
+    "alias": "CODIGO"
+   },
+   {
+    "nombre": "CAPA",
+    "tipo": "String",
+    "alias": "CAPA"
+   },
+   {
+    "nombre": "CLASE",
+    "tipo": "String",
+    "alias": "CLASE"
+   },
+   {
+    "nombre": "COMPONENTE",
+    "tipo": "String",
+    "alias": "COMPONENTE"
+   },
+   {
+    "nombre": "BIC",
+    "tipo": "String",
+    "alias": "BIC"
+   },
+   {
+    "nombre": "COMBI",
+    "tipo": "String",
+    "alias": "COMBI"
+   },
+   {
+    "nombre": "FECHA",
+    "tipo": "String",
+    "alias": "FECHA"
+   },
+   {
+    "nombre": "MUNICIPIO",
+    "tipo": "String",
+    "alias": "MUNICIPIO"
+   },
+   {
+    "nombre": "PROVINCIA",
+    "tipo": "String",
+    "alias": "PROVINCIA"
+   },
+   {
+    "nombre": "url",
+    "tipo": "String",
+    "alias": "url"
+   }
+  ]
+ },
+ {
+  "archivo": "rehabilitacion_energetica.geojson",
+  "servicio": "https://services-eu1.arcgis.com/yR4Gg2FUclmSQybl/arcgis/rest/services/Urban3R_Segovia/FeatureServer/0",
+  "registros": 4274,
+  "geometria": "esriGeometryPolygon",
+  "descargado": "2026-12-29",
+  "licencia": "no declarada",
+  "campos": [
+   {
+    "nombre": "OBJECTID",
+    "tipo": "OID",
+    "alias": "OBJECTID"
+   },
+   {
+    "nombre": "referencia_catastral",
+    "tipo": "String",
+    "alias": "referencia_catastral"
+   },
+   {
+    "nombre": "codigo_ine",
+    "tipo": "String",
+    "alias": "codigo_ine"
+   },
+   {
+    "nombre": "nombre_municipio",
+    "tipo": "String",
+    "alias": "nombre_municipio"
+   },
+   {
+    "nombre": "codigo_provincia",
+    "tipo": "String",
+    "alias": "codigo_provincia"
+   },
+   {
+    "nombre": "zona_climatica",
+    "tipo": "String",
+    "alias": "zona_climatica"
+   },
+   {
+    "nombre": "uso_principal",
+    "tipo": "String",
+    "alias": "uso_principal"
+   },
+   {
+    "nombre": "altura_maxima",
+    "tipo": "Double",
+    "alias": "altura_maxima"
+   },
+   {
+    "nombre": "altura_maxima_categoria",
+    "tipo": "String",
+    "alias": "altura_maxima_categoria"
+   },
+   {
+    "nombre": "tipologia_edificio",
+    "tipo": "String",
+    "alias": "tipologia_edificio"
+   },
+   {
+    "nombre": "ano_construccion",
+    "tipo": "Double",
+    "alias": "ano_construccion"
+   },
+   {
+    "nombre": "ano_construccion_categoria",
+    "tipo": "String",
+    "alias": "ano_construccion_categoria"
+   },
+   {
+    "nombre": "numero_viviendas",
+    "tipo": "BigInteger",
+    "alias": "numero_viviendas"
+   },
+   {
+    "nombre": "numero_viviendas_categoria",
+    "tipo": "String",
+    "alias": "numero_viviendas_categoria"
+   },
+   {
+    "nombre": "cluster",
+    "tipo": "String",
+    "alias": "cluster"
+   },
+   {
+    "nombre": "demanda_calefaccion",
+    "tipo": "Double",
+    "alias": "demanda_calefaccion"
+   },
+   {
+    "nombre": "demanda_calefaccion_post_interv",
+    "tipo": "Double",
+    "alias": "demanda_calefaccion_post_interv"
+   },
+   {
+    "nombre": "calificacion_demanda_calefaccio",
+    "tipo": "String",
+    "alias": "calificacion_demanda_calefaccio"
+   },
+   {
+    "nombre": "calificacion_demanda_calefacc_1",
+    "tipo": "String",
+    "alias": "calificacion_demanda_calefacc_1"
+   },
+   {
+    "nombre": "coste_intervencion_m2",
+    "tipo": "Double",
+    "alias": "coste_intervencion_m2"
+   },
+   {
+    "nombre": "coste_intervencion_viv",
+    "tipo": "Double",
+    "alias": "coste_intervencion_viv"
+   },
+   {
+    "nombre": "Normativa",
+    "tipo": "String",
+    "alias": "Normativa"
+   },
+   {
+    "nombre": "Shape__Area",
+    "tipo": "Double",
+    "alias": "Shape__Area"
+   },
+   {
+    "nombre": "Shape__Length",
+    "tipo": "Double",
+    "alias": "Shape__Length"
+   }
+  ]
+ },
+ {
+  "archivo": "arbolado.geojson",
+  "servicio": "https://services-eu1.arcgis.com/yR4Gg2FUclmSQybl/arcgis/rest/services/Arbolado/FeatureServer/0",
+  "registros": 10420,
+  "geometria": "esriGeometryPoint",
+  "descargado": "2026-12-29",
+  "licencia": "no declarada",
+  "campos": [
+   {
+    "nombre": "OBJECTID",
+    "tipo": "OID",
+    "alias": "OBJECTID"
+   },
+   {
+    "nombre": "ID",
+    "tipo": "String",
+    "alias": "ID"
+   },
+   {
+    "nombre": "IDIMPORTAR",
+    "tipo": "String",
+    "alias": "IDIMPORTAR"
+   },
+   {
+    "nombre": "ESPECIE",
+    "tipo": "String",
+    "alias": "ESPECIE"
+   },
+   {
+    "nombre": "PCTRAMAS",
+    "tipo": "String",
+    "alias": "PCTRAMAS"
+   },
+   {
+    "nombre": "PCTTERC",
+    "tipo": "String",
+    "alias": "PCTTERC"
+   },
+   {
+    "nombre": "AFECPLAGA",
+    "tipo": "String",
+    "alias": "AFECPLAGA"
+   },
+   {
+    "nombre": "COPAHALTO",
+    "tipo": "String",
+    "alias": "COPAHALTO"
+   },
+   {
+    "nombre": "ALTOHTRONC",
+    "tipo": "String",
+    "alias": "ALTOHTRONC"
+   },
+   {
+    "nombre": "ALTOMVTRNC",
+    "tipo": "String",
+    "alias": "ALTOMVTRNC"
+   },
+   {
+    "nombre": "ALT1CRUZ",
+    "tipo": "String",
+    "alias": "ALT1CRUZ"
+   },
+   {
+    "nombre": "ALT2CRUZ",
+    "tipo": "String",
+    "alias": "ALT2CRUZ"
+   },
+   {
+    "nombre": "ALTTOTAL",
+    "tipo": "String",
+    "alias": "ALTTOTAL"
+   },
+   {
+    "nombre": "ANCHACERA",
+    "tipo": "String",
+    "alias": "ANCHACERA"
+   },
+   {
+    "nombre": "COPAHANCHO",
+    "tipo": "String",
+    "alias": "COPAHANCHO"
+   },
+   {
+    "nombre": "ANCHOHTRONC",
+    "tipo": "String",
+    "alias": "ANCHOHTRONC"
+   },
+   {
+    "nombre": "ANCHOMVTRNC",
+    "tipo": "String",
+    "alias": "ANCHOMVTRNC"
+   },
+   {
+    "nombre": "ANCHOHCBSE",
+    "tipo": "String",
+    "alias": "ANCHOHCBSE"
+   },
+   {
+    "nombre": "ANCHOMVBSE",
+    "tipo": "String",
+    "alias": "ANCHOMVBSE"
+   },
+   {
+    "nombre": "BARRIO",
+    "tipo": "String",
+    "alias": "BARRIO"
+   },
+   {
+    "nombre": "CATALOG",
+    "tipo": "String",
+    "alias": "CATALOG"
+   },
+   {
+    "nombre": "RIESGO",
+    "tipo": "String",
+    "alias": "RIESGO"
+   },
+   {
+    "nombre": "CRIESGO",
+    "tipo": "String",
+    "alias": "CRIESGO"
+   },
+   {
+    "nombre": "CAFECPLAGA",
+    "tipo": "String",
+    "alias": "CAFECPLAGA"
+   },
+   {
+    "nombre": "CELEMENTO",
+    "tipo": "String",
+    "alias": "CELEMENTO"
+   },
+   {
+    "nombre": "CCATALOG",
+    "tipo": "String",
+    "alias": "CCATALOG"
+   },
+   {
+    "nombre": "CDANYOSPAV",
+    "tipo": "String",
+    "alias": "CDANYOSPAV"
+   },
+   {
+    "nombre": "CDESARROLLO",
+    "tipo": "String",
+    "alias": "CDESARROLLO"
+   },
+   {
+    "nombre": "CDISFACH",
+    "tipo": "String",
+    "alias": "CDISFACH"
+   },
+   {
+    "nombre": "CDISTEJES",
+    "tipo": "String",
+    "alias": "CDISTEJES"
+   },
+   {
+    "nombre": "CEDADREL",
+    "tipo": "String",
+    "alias": "CEDADREL"
+   },
+   {
+    "nombre": "CENTCALZ",
+    "tipo": "String",
+    "alias": "CENTCALZ"
+   },
+   {
+    "nombre": "CESPECIE",
+    "tipo": "String",
+    "alias": "CESPECIE"
+   },
+   {
+    "nombre": "CSTALCORQ",
+    "tipo": "String",
+    "alias": "CSTALCORQ"
+   },
+   {
+    "nombre": "CSTCUBIERTA",
+    "tipo": "String",
+    "alias": "CSTCUBIERTA"
+   },
+   {
+    "nombre": "CSTPROTEC",
+    "tipo": "String",
+    "alias": "CSTPROTEC"
+   },
+   {
+    "nombre": "CSTTUTOR",
+    "tipo": "String",
+    "alias": "CSTTUTOR"
+   },
+   {
+    "nombre": "CESTRUCT",
+    "tipo": "String",
+    "alias": "CESTRUCT"
+   },
+   {
+    "nombre": "CINTERF",
+    "tipo": "String",
+    "alias": "CINTERF"
+   },
+   {
+    "nombre": "CMARCOPLT",
+    "tipo": "String",
+    "alias": "CMARCOPLT"
+   },
+   {
+    "nombre": "CMARRAS",
+    "tipo": "String",
+    "alias": "CMARRAS"
+   },
+   {
+    "nombre": "CPRESENCIA",
+    "tipo": "String",
+    "alias": "CPRESENCIA"
+   },
+   {
+    "nombre": "CPRESCOPA",
+    "tipo": "String",
+    "alias": "CPRESCOPA"
+   },
+   {
+    "nombre": "CPROCED",
+    "tipo": "String",
+    "alias": "CPROCED"
+   },
+   {
+    "nombre": "CPRPINSP",
+    "tipo": "String",
+    "alias": "CPRPINSP"
+   },
+   {
+    "nombre": "CPROTEC",
+    "tipo": "String",
+    "alias": "CPROTEC"
+   },
+   {
+    "nombre": "CTPALCORQ",
+    "tipo": "String",
+    "alias": "CTPALCORQ"
+   },
+   {
+    "nombre": "CTPCUBIERTA",
+    "tipo": "String",
+    "alias": "CTPCUBIERTA"
+   },
+   {
+    "nombre": "CTCULTI",
+    "tipo": "String",
+    "alias": "CTCULTI"
+   },
+   {
+    "nombre": "CTIPOPLAGA",
+    "tipo": "String",
+    "alias": "CTIPOPLAGA"
+   },
+   {
+    "nombre": "CTIPOPODA",
+    "tipo": "String",
+    "alias": "CTIPOPODA"
+   },
+   {
+    "nombre": "CTIPOPOS",
+    "tipo": "String",
+    "alias": "CTIPOPOS"
+   },
+   {
+    "nombre": "CTIPORIEGO",
+    "tipo": "String",
+    "alias": "CTIPORIEGO"
+   },
+   {
+    "nombre": "CTIPOSUP",
+    "tipo": "String",
+    "alias": "CTIPOSUP"
+   },
+   {
+    "nombre": "CTIPOVIAL",
+    "tipo": "String",
+    "alias": "CTIPOVIAL"
+   },
+   {
+    "nombre": "CTITDAD",
+    "tipo": "String",
+    "alias": "CTITDAD"
+   },
+   {
+    "nombre": "CTRANSPAR",
+    "tipo": "String",
+    "alias": "CTRANSPAR"
+   },
+   {
+    "nombre": "CTUTOR",
+    "tipo": "String",
+    "alias": "CTUTOR"
+   },
+   {
+    "nombre": "CVIGOR",
+    "tipo": "String",
+    "alias": "CVIGOR"
+   },
+   {
+    "nombre": "CZONAPLAGA",
+    "tipo": "String",
+    "alias": "CZONAPLAGA"
+   },
+   {
+    "nombre": "CNRIESGOI",
+    "tipo": "String",
+    "alias": "CNRIESGOI"
+   },
+   {
+    "nombre": "X",
+    "tipo": "String",
+    "alias": "X"
+   },
+   {
+    "nombre": "Y",
+    "tipo": "String",
+    "alias": "Y"
+   },
+   {
+    "nombre": "FRUCT",
+    "tipo": "String",
+    "alias": "FRUCT"
+   },
+   {
+    "nombre": "DANYOSPAV",
+    "tipo": "String",
+    "alias": "DANYOSPAV"
+   },
+   {
+    "nombre": "DESARROLLO",
+    "tipo": "String",
+    "alias": "DESARROLLO"
+   },
+   {
+    "nombre": "TIPOLO",
+    "tipo": "String",
+    "alias": "TIPOLO"
+   },
+   {
+    "nombre": "DCHUPONES",
+    "tipo": "String",
+    "alias": "DCHUPONES"
+   },
+   {
+    "nombre": "DIAMCOPA",
+    "tipo": "String",
+    "alias": "DIAMCOPA"
+   },
+   {
+    "nombre": "DIAMCORT",
+    "tipo": "String",
+    "alias": "DIAMCORT"
+   },
+   {
+    "nombre": "DIAMTOCON",
+    "tipo": "String",
+    "alias": "DIAMTOCON"
+   },
+   {
+    "nombre": "DIAMRAMAS",
+    "tipo": "String",
+    "alias": "DIAMRAMAS"
+   },
+   {
+    "nombre": "DIAMTERC",
+    "tipo": "String",
+    "alias": "DIAMTERC"
+   },
+   {
+    "nombre": "DFACHADA",
+    "tipo": "String",
+    "alias": "DFACHADA"
+   },
+   {
+    "nombre": "DISFACH",
+    "tipo": "String",
+    "alias": "DISFACH"
+   },
+   {
+    "nombre": "FACHADA_D",
+    "tipo": "String",
+    "alias": "FACHADA_D"
+   },
+   {
+    "nombre": "DISTEJES",
+    "tipo": "String",
+    "alias": "DISTEJES"
+   },
+   {
+    "nombre": "DISTRITO",
+    "tipo": "String",
+    "alias": "DISTRITO"
+   },
+   {
+    "nombre": "EDADREL",
+    "tipo": "String",
+    "alias": "EDADREL"
+   },
+   {
+    "nombre": "ELEMENTO",
+    "tipo": "String",
+    "alias": "ELEMENTO"
+   },
+   {
+    "nombre": "CENTIDAD",
+    "tipo": "String",
+    "alias": "CENTIDAD"
+   },
+   {
+    "nombre": "ENTCALZ",
+    "tipo": "String",
+    "alias": "ENTCALZ"
+   },
+   {
+    "nombre": "STALCORQ",
+    "tipo": "String",
+    "alias": "STALCORQ"
+   },
+   {
+    "nombre": "STCUBIERTA",
+    "tipo": "String",
+    "alias": "STCUBIERTA"
+   },
+   {
+    "nombre": "STINSP",
+    "tipo": "String",
+    "alias": "STINSP"
+   },
+   {
+    "nombre": "STPROTEC",
+    "tipo": "String",
+    "alias": "STPROTEC"
+   },
+   {
+    "nombre": "STTUTOR",
+    "tipo": "String",
+    "alias": "STTUTOR"
+   },
+   {
+    "nombre": "ESTRUCT",
+    "tipo": "String",
+    "alias": "ESTRUCT"
+   },
+   {
+    "nombre": "FECHAACT",
+    "tipo": "String",
+    "alias": "FECHAACT"
+   },
+   {
+    "nombre": "FECHADAT",
+    "tipo": "String",
+    "alias": "FECHADAT"
+   },
+   {
+    "nombre": "FECHAPLANT",
+    "tipo": "String",
+    "alias": "FECHAPLANT"
+   },
+   {
+    "nombre": "FECHAPODA",
+    "tipo": "String",
+    "alias": "FECHAPODA"
+   },
+   {
+    "nombre": "FISCRUZ",
+    "tipo": "String",
+    "alias": "FISCRUZ"
+   },
+   {
+    "nombre": "FISTRONCO",
+    "tipo": "String",
+    "alias": "FISTRONCO"
+   },
+   {
+    "nombre": "HUECOS",
+    "tipo": "String",
+    "alias": "HUECOS"
+   },
+   {
+    "nombre": "IDBARRIO",
+    "tipo": "String",
+    "alias": "IDBARRIO"
+   },
+   {
+    "nombre": "IDDISTRITO",
+    "tipo": "String",
+    "alias": "IDDISTRITO"
+   },
+   {
+    "nombre": "IDUG",
+    "tipo": "String",
+    "alias": "IDUG"
+   },
+   {
+    "nombre": "IDCLIENTE",
+    "tipo": "String",
+    "alias": "IDCLIENTE"
+   },
+   {
+    "nombre": "ID1",
+    "tipo": "String",
+    "alias": "ID1"
+   },
+   {
+    "nombre": "INCLIN",
+    "tipo": "String",
+    "alias": "INCLIN"
+   },
+   {
+    "nombre": "INTERF",
+    "tipo": "String",
+    "alias": "INTERF"
+   },
+   {
+    "nombre": "LONGITUD",
+    "tipo": "String",
+    "alias": "LONGITUD"
+   },
+   {
+    "nombre": "MARCOPLT",
+    "tipo": "String",
+    "alias": "MARCOPLT"
+   },
+   {
+    "nombre": "MARRAS",
+    "tipo": "String",
+    "alias": "MARRAS"
+   },
+   {
+    "nombre": "NCHUPONES",
+    "tipo": "String",
+    "alias": "NCHUPONES"
+   },
+   {
+    "nombre": "NCIMALES",
+    "tipo": "String",
+    "alias": "NCIMALES"
+   },
+   {
+    "nombre": "NEXUD",
+    "tipo": "String",
+    "alias": "NEXUD"
+   },
+   {
+    "nombre": "NFISURAS",
+    "tipo": "String",
+    "alias": "NFISURAS"
+   },
+   {
+    "nombre": "N_ID",
+    "tipo": "String",
+    "alias": "N_ID"
+   },
+   {
+    "nombre": "NTERC",
+    "tipo": "String",
+    "alias": "NTERC"
+   },
+   {
+    "nombre": "NRIESGOI",
+    "tipo": "String",
+    "alias": "NRIESGOI"
+   },
+   {
+    "nombre": "NVRIESGO",
+    "tipo": "String",
+    "alias": "NVRIESGO"
+   },
+   {
+    "nombre": "NENGROS",
+    "tipo": "String",
+    "alias": "NENGROS"
+   },
+   {
+    "nombre": "OBSERVAC",
+    "tipo": "String",
+    "alias": "OBSERVAC"
+   },
+   {
+    "nombre": "DEFCTS",
+    "tipo": "String",
+    "alias": "DEFCTS"
+   },
+   {
+    "nombre": "PRMTRONCO",
+    "tipo": "String",
+    "alias": "PRMTRONCO"
+   },
+   {
+    "nombre": "PRESENCIA",
+    "tipo": "String",
+    "alias": "PRESENCIA"
+   },
+   {
+    "nombre": "PRESCOPA",
+    "tipo": "String",
+    "alias": "PRESCOPA"
+   },
+   {
+    "nombre": "PROCED",
+    "tipo": "String",
+    "alias": "PROCED"
+   },
+   {
+    "nombre": "PRPINSP",
+    "tipo": "String",
+    "alias": "PRPINSP"
+   },
+   {
+    "nombre": "PROTEC",
+    "tipo": "String",
+    "alias": "PROTEC"
+   },
+   {
+    "nombre": "ROTACION",
+    "tipo": "String",
+    "alias": "ROTACION"
+   },
+   {
+    "nombre": "SUPERFICIE",
+    "tipo": "String",
+    "alias": "SUPERFICIE"
+   },
+   {
+    "nombre": "TPALCORQ",
+    "tipo": "String",
+    "alias": "TPALCORQ"
+   },
+   {
+    "nombre": "TPCUBIERTA",
+    "tipo": "String",
+    "alias": "TPCUBIERTA"
+   },
+   {
+    "nombre": "TCULTI",
+    "tipo": "String",
+    "alias": "TCULTI"
+   },
+   {
+    "nombre": "TIPOPLAGA",
+    "tipo": "String",
+    "alias": "TIPOPLAGA"
+   },
+   {
+    "nombre": "TIPOPODA",
+    "tipo": "String",
+    "alias": "TIPOPODA"
+   },
+   {
+    "nombre": "TIPOPOS",
+    "tipo": "String",
+    "alias": "TIPOPOS"
+   },
+   {
+    "nombre": "TIPORIEGO",
+    "tipo": "String",
+    "alias": "TIPORIEGO"
+   },
+   {
+    "nombre": "TIPOSUP",
+    "tipo": "String",
+    "alias": "TIPOSUP"
+   },
+   {
+    "nombre": "TIPOVIAL",
+    "tipo": "String",
+    "alias": "TIPOVIAL"
+   },
+   {
+    "nombre": "CTIPOLO",
+    "tipo": "String",
+    "alias": "CTIPOLO"
+   },
+   {
+    "nombre": "TITDAD",
+    "tipo": "String",
+    "alias": "TITDAD"
+   },
+   {
+    "nombre": "TRANSPAR",
+    "tipo": "String",
+    "alias": "TRANSPAR"
+   },
+   {
+    "nombre": "TUTOR",
+    "tipo": "String",
+    "alias": "TUTOR"
+   },
+   {
+    "nombre": "UG",
+    "tipo": "String",
+    "alias": "UG"
+   },
+   {
+    "nombre": "VALOR",
+    "tipo": "String",
+    "alias": "VALOR"
+   },
+   {
+    "nombre": "VALESTADO",
+    "tipo": "String",
+    "alias": "VALESTADO"
+   },
+   {
+    "nombre": "VIAL",
+    "tipo": "String",
+    "alias": "VIAL"
+   },
+   {
+    "nombre": "VIGOR",
+    "tipo": "String",
+    "alias": "VIGOR"
+   },
+   {
+    "nombre": "ZONAPLAGA",
+    "tipo": "String",
+    "alias": "ZONAPLAGA"
+   },
+   {
+    "nombre": "DIAMCOPAN",
+    "tipo": "SmallInteger",
+    "alias": "DIAMCOPAN"
+   }
+  ]
+ },
+ {
+  "archivo": "poblacion_secciones.geojson",
+  "servicio": "https://services-eu1.arcgis.com/yR4Gg2FUclmSQybl/arcgis/rest/services/SeccionCensal2023/FeatureServer/0",
+  "registros": 43,
+  "geometria": "esriGeometryPolygon",
+  "descargado": "2026-12-29",
+  "licencia": "no declarada",
+  "campos": [
+   {
+    "nombre": "OBJECTID",
+    "tipo": "OID",
+    "alias": "OBJECTID"
+   },
+   {
+    "nombre": "Codigo",
+    "tipo": "String",
+    "alias": "Codigo"
+   },
+   {
+    "nombre": "Cod_MUN",
+    "tipo": "String",
+    "alias": "Cod_MUN"
+   },
+   {
+    "nombre": "Cod_DC",
+    "tipo": "String",
+    "alias": "Cod_DC"
+   },
+   {
+    "nombre": "Cod_PROV",
+    "tipo": "String",
+    "alias": "Cod_PROV"
+   },
+   {
+    "nombre": "Cod_CCAA",
+    "tipo": "String",
+    "alias": "Cod_CCAA"
+   },
+   {
+    "nombre": "NUTS_0",
+    "tipo": "String",
+    "alias": "NUTS_0"
+   },
+   {
+    "nombre": "NUTS_1",
+    "tipo": "String",
+    "alias": "NUTS_1"
+   },
+   {
+    "nombre": "NUTS_2",
+    "tipo": "String",
+    "alias": "NUTS_2"
+   },
+   {
+    "nombre": "NUTS_3",
+    "tipo": "String",
+    "alias": "NUTS_3"
+   },
+   {
+    "nombre": "FechaId",
+    "tipo": "String",
+    "alias": "FechaId"
+   },
+   {
+    "nombre": "Total",
+    "tipo": "Integer",
+    "alias": "Total"
+   },
+   {
+    "nombre": "De_0_a_4_años",
+    "tipo": "Integer",
+    "alias": "De 0 a 4 años"
+   },
+   {
+    "nombre": "De_5_a_9_años",
+    "tipo": "Integer",
+    "alias": "De 5 a 9 años"
+   },
+   {
+    "nombre": "De_10_a_14_años",
+    "tipo": "Integer",
+    "alias": "De 10 a 14 años"
+   },
+   {
+    "nombre": "De_15_a_19_años",
+    "tipo": "Integer",
+    "alias": "De 15 a 19 años"
+   },
+   {
+    "nombre": "De_20_a_24_años",
+    "tipo": "Integer",
+    "alias": "De 20 a 24 años"
+   },
+   {
+    "nombre": "De_25_a_29_años",
+    "tipo": "Integer",
+    "alias": "De 25 a 29 años"
+   },
+   {
+    "nombre": "De_30_a_34_años",
+    "tipo": "Integer",
+    "alias": "De 30 a 34 años"
+   },
+   {
+    "nombre": "De_35_a_39_años",
+    "tipo": "Integer",
+    "alias": "De 35 a 39 años"
+   },
+   {
+    "nombre": "De_40_a_44_años",
+    "tipo": "Integer",
+    "alias": "De 40 a 44 años"
+   },
+   {
+    "nombre": "De_45_a_49_años",
+    "tipo": "Integer",
+    "alias": "De 45 a 49 años"
+   },
+   {
+    "nombre": "De_50_a_54_años",
+    "tipo": "Integer",
+    "alias": "De 50 a 54 años"
+   },
+   {
+    "nombre": "De_55_a_59_años",
+    "tipo": "Integer",
+    "alias": "De 55 a 59 años"
+   },
+   {
+    "nombre": "De_60_a_64_años",
+    "tipo": "Integer",
+    "alias": "De 60 a 64 años"
+   },
+   {
+    "nombre": "De_65_a_69_años",
+    "tipo": "Integer",
+    "alias": "De 65 a 69 años"
+   },
+   {
+    "nombre": "De_70_a_74_años",
+    "tipo": "Integer",
+    "alias": "De 70 a 74 años"
+   },
+   {
+    "nombre": "De_75_a_79_años",
+    "tipo": "Integer",
+    "alias": "De 75 a 79 años"
+   },
+   {
+    "nombre": "De_80_a_84_años",
+    "tipo": "Integer",
+    "alias": "De 80 a 84 años"
+   },
+   {
+    "nombre": "De_85_a_89_años",
+    "tipo": "Integer",
+    "alias": "De 85 a 89 años"
+   },
+   {
+    "nombre": "De_90_a_94_años",
+    "tipo": "Integer",
+    "alias": "De 90 a 94 años"
+   },
+   {
+    "nombre": "De_95_a_99_años",
+    "tipo": "Integer",
+    "alias": "De 95 a 99 años"
+   },
+   {
+    "nombre": "De_100_y_mas_años",
+    "tipo": "Integer",
+    "alias": "De 100 y mas años"
+   },
+   {
+    "nombre": "Total_Hombre",
+    "tipo": "Integer",
+    "alias": "Total Hombre"
+   },
+   {
+    "nombre": "De_0_a_4_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 0 a 4 años Hombre"
+   },
+   {
+    "nombre": "De_5_a_9_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 5 a 9 años Hombre"
+   },
+   {
+    "nombre": "De_10_a_14_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 10 a 14 años Hombre"
+   },
+   {
+    "nombre": "De_15_a_19_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 15 a 19 años Hombre"
+   },
+   {
+    "nombre": "De_20_a_24_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 20 a 24 años Hombre"
+   },
+   {
+    "nombre": "De_25_a_29_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 25 a 29 años Hombre"
+   },
+   {
+    "nombre": "De_30_a_34_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 30 a 34 años Hombre"
+   },
+   {
+    "nombre": "De_35_a_39_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 35 a 39 años Hombre"
+   },
+   {
+    "nombre": "De_40_a_44_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 40 a 44 años Hombre"
+   },
+   {
+    "nombre": "De_45_a_49_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 45 a 49 años Hombre"
+   },
+   {
+    "nombre": "De_50_a_54_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 50 a 54 años Hombre"
+   },
+   {
+    "nombre": "De_55_a_59_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 55 a 59 años Hombre"
+   },
+   {
+    "nombre": "De_60_a_64_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 60 a 64 años Hombre"
+   },
+   {
+    "nombre": "De_65_a_69_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 65 a 69 años Hombre"
+   },
+   {
+    "nombre": "De_70_a_74_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 70 a 74 años Hombre"
+   },
+   {
+    "nombre": "De_75_a_79_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 75 a 79 años Hombre"
+   },
+   {
+    "nombre": "De_80_a_84_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 80 a 84 años Hombre"
+   },
+   {
+    "nombre": "De_85_a_89_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 85 a 89 años Hombre"
+   },
+   {
+    "nombre": "De_90_a_94_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 90 a 94 años Hombre"
+   },
+   {
+    "nombre": "De_95_a_99_años_Hombre",
+    "tipo": "Integer",
+    "alias": "De 95 a 99 años Hombre"
+   },
+   {
+    "nombre": "De_100_y_mas_años_Hombre",
+    "tipo": "SmallInteger",
+    "alias": "De 100 y mas años Hombre"
+   },
+   {
+    "nombre": "Total_Mujer",
+    "tipo": "Integer",
+    "alias": "Total Mujer"
+   },
+   {
+    "nombre": "De_0_a_4_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 0 a 4 años Mujer"
+   },
+   {
+    "nombre": "De_5_a_9_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 5 a 9 años Mujer"
+   },
+   {
+    "nombre": "De_10_a_14_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 10 a 14 años Mujer"
+   },
+   {
+    "nombre": "De_15_a_19_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 15 a 19 años Mujer"
+   },
+   {
+    "nombre": "De_20_a_24_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 20 a 24 años Mujer"
+   },
+   {
+    "nombre": "De_25_a_29_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 25 a 29 años Mujer"
+   },
+   {
+    "nombre": "De_30_a_34_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 30 a 34 años Mujer"
+   },
+   {
+    "nombre": "De_35_a_39_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 35 a 39 años Mujer"
+   },
+   {
+    "nombre": "De_40_a_44_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 40 a 44 años Mujer"
+   },
+   {
+    "nombre": "De_45_a_49_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 45 a 49 años Mujer"
+   },
+   {
+    "nombre": "De_50_a_54_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 50 a 54 años Mujer"
+   },
+   {
+    "nombre": "De_55_a_59_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 55 a 59 años Mujer"
+   },
+   {
+    "nombre": "De_60_a_64_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 60 a 64 años Mujer"
+   },
+   {
+    "nombre": "De_65_a_69_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 65 a 69 años Mujer"
+   },
+   {
+    "nombre": "De_70_a_74_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 70 a 74 años Mujer"
+   },
+   {
+    "nombre": "De_75_a_79_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 75 a 79 años Mujer"
+   },
+   {
+    "nombre": "De_80_a_84_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 80 a 84 años Mujer"
+   },
+   {
+    "nombre": "De_85_a_89_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 85 a 89 años Mujer"
+   },
+   {
+    "nombre": "De_90_a_94_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 90 a 94 años Mujer"
+   },
+   {
+    "nombre": "De_95_a_99_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 95 a 99 años Mujer"
+   },
+   {
+    "nombre": "De_100_y_mas_años_Mujer",
+    "tipo": "Integer",
+    "alias": "De 100 y mas años Mujer"
+   },
+   {
+    "nombre": "Mismo_municipio",
+    "tipo": "Integer",
+    "alias": "Mismo municipio"
+   },
+   {
+    "nombre": "Distinto_municipio_de_la_misma",
+    "tipo": "Integer",
+    "alias": "Distinto municipio de la misma provincia"
+   },
+   {
+    "nombre": "Distinta_provincia_de_la_misma",
+    "tipo": "Integer",
+    "alias": "Distinta provincia de la misma comunidad"
+   },
+   {
+    "nombre": "Distinta_comunidad",
+    "tipo": "Integer",
+    "alias": "Distinta comunidad"
+   },
+   {
+    "nombre": "Nacido_en_el_extranjero",
+    "tipo": "Integer",
+    "alias": "Nacido en el extranjero"
+   },
+   {
+    "nombre": "Mismo_municipio_Hom_H",
+    "tipo": "Integer",
+    "alias": "Mismo municipio Hombre"
+   },
+   {
+    "nombre": "Distinto_municipio__H",
+    "tipo": "Integer",
+    "alias": "Distinto municipio de la misma provincia Hombre"
+   },
+   {
+    "nombre": "Distinta_provincia__H",
+    "tipo": "Integer",
+    "alias": "Distinta provincia de la misma comunidad Hombre"
+   },
+   {
+    "nombre": "Distinta_comunidad__H",
+    "tipo": "Integer",
+    "alias": "Distinta comunidad Hombre"
+   },
+   {
+    "nombre": "Nacido_en_el_extran_H",
+    "tipo": "Integer",
+    "alias": "Nacido en el extranjero Hombre"
+   },
+   {
+    "nombre": "Mismo_municipio_Muj_M",
+    "tipo": "Integer",
+    "alias": "Mismo municipio Mujer"
+   },
+   {
+    "nombre": "Distinto_municipio__M",
+    "tipo": "Integer",
+    "alias": "Distinto municipio de la misma provincia Mujer"
+   },
+   {
+    "nombre": "Distinta_provincia__M",
+    "tipo": "Integer",
+    "alias": "Distinta provincia de la misma comunidad Mujer"
+   },
+   {
+    "nombre": "Distinta_comunidad__M",
+    "tipo": "Integer",
+    "alias": "Distinta comunidad Mujer"
+   },
+   {
+    "nombre": "Nacido_en_el_extran_M",
+    "tipo": "Integer",
+    "alias": "Nacido en el extranjero Mujer"
+   },
+   {
+    "nombre": "Codigo_12_13",
+    "tipo": "String",
+    "alias": "Codigo"
+   },
+   {
+    "nombre": "España",
+    "tipo": "Integer",
+    "alias": "Nacidos en España"
+   },
+   {
+    "nombre": "Extranjero",
+    "tipo": "Integer",
+    "alias": "Nacidos en el extranjero"
+   },
+   {
+    "nombre": "España_Hombre_H",
+    "tipo": "Integer",
+    "alias": "Hombres nacidos en España"
+   },
+   {
+    "nombre": "Extranjero_Hombre_H",
+    "tipo": "Integer",
+    "alias": "Hombres nacidos en el Extranjero"
+   },
+   {
+    "nombre": "España_Mujer_M",
+    "tipo": "Integer",
+    "alias": "Mujeres nacidas en España"
+   },
+   {
+    "nombre": "Extranjero_Mujer_M",
+    "tipo": "Integer",
+    "alias": "Mujeres nacidas en el extranjero"
+   },
+   {
+    "nombre": "Española",
+    "tipo": "Integer",
+    "alias": "Población de nacionalidad española"
+   },
+   {
+    "nombre": "Extranjera",
+    "tipo": "Integer",
+    "alias": "Población de nacionalidad extranjera"
+   },
+   {
+    "nombre": "Española_Hombre_H",
+    "tipo": "Integer",
+    "alias": "Hombres de nacionalidad española"
+   },
+   {
+    "nombre": "Extranjero_Hombre_H_1",
+    "tipo": "Integer",
+    "alias": "Hombres de nacionalidad extranjera"
+   },
+   {
+    "nombre": "Española_Mujer_M",
+    "tipo": "Integer",
+    "alias": "Mujeres de nacionalidad española"
+   },
+   {
+    "nombre": "Extranjero_Mujer_M_1",
+    "tipo": "Integer",
+    "alias": "Mujeres de nacionalidad extranjera"
+   },
+   {
+    "nombre": "Shape__Area",
+    "tipo": "Double",
+    "alias": "Shape__Area"
+   },
+   {
+    "nombre": "Shape__Length",
+    "tipo": "Double",
+    "alias": "Shape__Length"
+   }
+  ]
+ },
+ {
+  "archivo": "catastro_edificios.geojson",
+  "servicio": "https://services-eu1.arcgis.com/yR4Gg2FUclmSQybl/arcgis/rest/services/Catastro_2026/FeatureServer/0",
+  "registros": 6003,
+  "geometria": "esriGeometryPolygon",
+  "descargado": "2026-12-29",
+  "licencia": "no declarada",
+  "campos": [
+   {
+    "nombre": "OBJECTID",
+    "tipo": "OID",
+    "alias": "OBJECTID"
+   },
+   {
+    "nombre": "gml_id",
+    "tipo": "String",
+    "alias": "gml id"
+   },
+   {
+    "nombre": "Año",
+    "tipo": "SmallInteger",
+    "alias": "Año"
+   },
+   {
+    "nombre": "dateOfConstruction_DateOfEvent_beginning",
+    "tipo": "String",
+    "alias": "Fecha de construcción"
+   },
+   {
+    "nombre": "numberOfBuildingUnits",
+    "tipo": "Integer",
+    "alias": "N.º de unidades constructivas"
+   },
+   {
+    "nombre": "numberOfDwellings",
+    "tipo": "Integer",
+    "alias": "N.º de viviendas"
+   },
+   {
+    "nombre": "currentUse",
+    "tipo": "String",
+    "alias": "Uso predominante"
+   },
+   {
+    "nombre": "conditionOfConstruction",
+    "tipo": "String",
+    "alias": "conditionOfConstruction"
+   },
+   {
+    "nombre": "referenciacatastral",
+    "tipo": "String",
+    "alias": "referenciacatastral"
+   },
+   {
+    "nombre": "CodigoCatastroProvincia",
+    "tipo": "String",
+    "alias": "CodigoCatastroProvincia"
+   },
+   {
+    "nombre": "CodigoCatastroMunicipio",
+    "tipo": "String",
+    "alias": "CodigoCatastroMunicipio"
+   },
+   {
+    "nombre": "CodigoINEMunicipio",
+    "tipo": "String",
+    "alias": "CodigoINEMunicipio"
+   },
+   {
+    "nombre": "CodigoINEProvincia",
+    "tipo": "String",
+    "alias": "CodigoINEProvincia"
+   },
+   {
+    "nombre": "Nombre_Provincia",
+    "tipo": "String",
+    "alias": "Nombre Provincia"
+   },
+   {
+    "nombre": "Nombre_Municipio",
+    "tipo": "String",
+    "alias": "Nombre Municipio"
+   },
+   {
+    "nombre": "Shape__Area",
+    "tipo": "Double",
+    "alias": "Shape__Area"
+   },
+   {
+    "nombre": "Shape__Length",
+    "tipo": "Double",
+    "alias": "Shape__Length"
+   }
+  ]
+ },
+ {
+  "archivo": "limite_municipal.geojson",
+  "servicio": "https://services-eu1.arcgis.com/yR4Gg2FUclmSQybl/arcgis/rest/services/limite_segovia/FeatureServer/0",
+  "registros": 1,
+  "geometria": "esriGeometryPolygon",
+  "descargado": "2026-12-29",
+  "licencia": "no declarada",
+  "campos": [
+   {
+    "nombre": "OBJECTID",
+    "tipo": "OID",
+    "alias": "OBJECTID"
+   },
+   {
+    "nombre": "INSPIREID",
+    "tipo": "String",
+    "alias": "INSPIREID"
+   },
+   {
+    "nombre": "COUNTRY",
+    "tipo": "String",
+    "alias": "COUNTRY"
+   },
+   {
+    "nombre": "NATLEV",
+    "tipo": "String",
+    "alias": "NATLEV"
+   },
+   {
+    "nombre": "NATLEVNAME",
+    "tipo": "String",
+    "alias": "NATLEVNAME"
+   },
+   {
+    "nombre": "NATCODE",
+    "tipo": "String",
+    "alias": "NATCODE"
+   },
+   {
+    "nombre": "NAMEUNIT",
+    "tipo": "String",
+    "alias": "NAMEUNIT"
+   },
+   {
+    "nombre": "CODNUT1",
+    "tipo": "String",
+    "alias": "CODNUT1"
+   },
+   {
+    "nombre": "CODNUT2",
+    "tipo": "String",
+    "alias": "CODNUT2"
+   },
+   {
+    "nombre": "CODNUT3",
+    "tipo": "String",
+    "alias": "CODNUT3"
+   },
+   {
+    "nombre": "Shape__Area",
+    "tipo": "Double",
+    "alias": "Shape__Area"
+   },
+   {
+    "nombre": "Shape__Length",
+    "tipo": "Double",
+    "alias": "Shape__Length"
+   }
+  ]
+ }
+]
