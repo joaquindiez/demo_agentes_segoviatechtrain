@@ -21,6 +21,14 @@ describe('leerFiltros y escribirFiltros', () => {
       descartados: ['año «1999»', 'mes «13»', 'país «»'],
     })
   })
+
+  it('avisa de los valores sobrantes de un filtro repetido y aplica el primero válido', () => {
+    const esperado = { filtros: { ...SIN_FILTROS, anio: '2023' }, descartados: ['año «1999»'] }
+
+    expect(leerFiltros('?anio=2023&anio=1999')).toEqual(esperado)
+    expect(leerFiltros('?anio=1999&anio=2023')).toEqual(esperado)
+    expect(leerFiltros('?anio=2023&anio=2024').descartados).toEqual(['año «2024»'])
+  })
 })
 
 describe('etiquetas', () => {

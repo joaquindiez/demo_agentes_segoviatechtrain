@@ -49,12 +49,12 @@ export function leerFiltros(consulta: string): { filtros: Filtros; descartados: 
   const filtros: Filtros = { ...SIN_FILTROS }
   const descartados: string[] = []
   for (const nombre of NOMBRES) {
-    const valor = parametros.get(nombre)
-    if (valor === null) continue
-    if (VALORES[nombre].includes(valor)) {
-      filtros[nombre] = valor
-    } else {
-      descartados.push(`${TITULOS[nombre].toLowerCase()} «${valor}»`)
+    for (const valor of parametros.getAll(nombre)) {
+      if (filtros[nombre] === null && VALORES[nombre].includes(valor)) {
+        filtros[nombre] = valor
+      } else {
+        descartados.push(`${TITULOS[nombre].toLowerCase()} «${valor}»`)
+      }
     }
   }
   return { filtros, descartados }

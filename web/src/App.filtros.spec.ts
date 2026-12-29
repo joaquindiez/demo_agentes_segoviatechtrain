@@ -252,4 +252,12 @@ describe('filtros', () => {
     await filtro('mes').setValue('4')
     expect(aplicacion.find('[data-testid="aviso-url"]').exists()).toBe(false)
   })
+
+  it('avisa del valor descartado de un filtro repetido y corrige la dirección', async () => {
+    await montar('/?anio=2023&anio=1999')
+
+    expect(texto('aviso-url')).toContain('año «1999»')
+    expect(location.search).toBe('?anio=2023')
+    expect(filtro('anio').element.value).toBe('2023')
+  })
 })
