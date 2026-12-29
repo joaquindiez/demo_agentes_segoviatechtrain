@@ -113,6 +113,7 @@ button {
 }
 
 dialog {
+  box-sizing: border-box;
   width: min(42rem, calc(100% - 2rem));
   max-height: calc(100vh - 2rem);
   padding: 1.5rem;
