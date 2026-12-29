@@ -1,1 +1,97 @@
-# demo_agentes_segoviatechtrain
+# Gasto turístico de Segovia
+
+Base de la demo correspondiente a la issue #2: una aplicación Java 25 + Micronaut 5 que carga los 14.402 registros de gasto turístico en memoria, expone el resumen HTTP y sirve una página mínima Vue 3 + TypeScript.
+
+## Arranque con Docker
+
+Solo hace falta Docker con el plugin Compose:
+
+```sh
+docker compose up
+```
+
+El primer arranque construye la imagen, comprueba los tipos de la web, ejecuta todos los tests y después inicia Micronaut. La aplicación queda en <http://localhost:8080> y la API en <http://localhost:8080/api/resumen>.
+
+El puerto publicado se cambia con `APP_PORT`; el puerto interno sigue siendo 8080:
+
+```sh
+APP_PORT=8081 docker compose up
+```
+
+Compose no fija nombres de contenedor. Dos copias independientes del proyecto pueden arrancar a la vez usando puertos distintos. Si se usan dos proyectos Compose desde este mismo directorio, también hay que distinguir sus nombres de proyecto:
+
+```sh
+COMPOSE_PROJECT_NAME=gasto-a APP_PORT=8081 docker compose up -d
+COMPOSE_PROJECT_NAME=gasto-b APP_PORT=8082 docker compose up -d
+```
+
+Para detener esos dos proyectos:
+
+```sh
+COMPOSE_PROJECT_NAME=gasto-a APP_PORT=8081 docker compose down
+COMPOSE_PROJECT_NAME=gasto-b APP_PORT=8082 docker compose down
+```
+
+## API
+
+`GET /api/resumen` acepta los parámetros opcionales `anio`, `mes`, `pais` y `sector`. Los años válidos son 2022, 2023 y 2024; los meses, del 1 al 12. País y sector deben coincidir con los valores del CSV. Un valor vacío, desconocido o fuera de rango devuelve HTTP 400 con un cuerpo `{"error":"..."}`.
+
+Ejemplo:
+
+```sh
+curl 'http://localhost:8080/api/resumen?anio=2023&mes=7&pais=FRANCE&sector=RESTAURANTES'
+```
+
+La respuesta contiene cuatro elementos:
+
+- `total`: suma con todos los filtros, o `null` si la selección no tiene registros.
+- `zonas`: siempre las 11 zonas, con `codigoPostal` e `importe`; aplican todos los filtros.
+- `meses`: siempre los 36 meses, con `anio`, `mes`, `importe` y `seleccionado`; la serie ignora los filtros de año y mes, pero aplica país y sector.
+- `sectores`: siempre los 11 sectores, con `sector`, `importe` y `seleccionado`; la serie ignora el filtro de sector, pero aplica año, mes y país.
+
+Los meses y sectores con `seleccionado=true` suman el total, igual que las zonas. Un importe ausente es `null`; un gasto registrado de cero se representa como `0`. Si solo se filtra por `mes`, se seleccionan ese mes de 2022, 2023 y 2024.
+
+Los importes se calculan con `BigDecimal`, sin convertirlos a números de coma flotante en el servidor.
+
+## Carga y reglas de negocio
+
+`datos-segovia/gasto_turistico.csv` se incorpora al JAR y se valida durante el arranque. La aplicación no arranca si:
+
+- el CSV no tiene exactamente 14.402 filas de datos;
+- se repite una clave formada por `anio`, `mes`, `codigo_postal`, `mercado` y `pais`;
+- faltan columnas, la cabecera no es la esperada o un valor numérico no es válido.
+
+El paquete `es.segovia.gasto.dominio` no depende de Micronaut, HTTP ni reloj global. La infraestructura carga el CSV al crear el contexto y el adaptador HTTP únicamente traduce filtros, respuestas y errores.
+
+La imagen tiene tres etapas: build Vue con Node 24, build y tests con Maven + JDK 25, y runtime con JRE 25. `mvn package` no omite los tests, por lo que un fallo impide que la imagen termine de construirse.
+
+## Desarrollo y pruebas
+
+Con JDK 25 instalado:
+
+```sh
+./mvnw test
+```
+
+Para trabajar sobre la web (Node `^22.18.0 || >=24.12.0`):
+
+```sh
+cd web
+npm ci
+npm run build
+```
+
+`npm run build` ejecuta `vue-tsc --build` antes de Vite. Para generar el JAR local con la web incluida, hay que construir primero `web/dist` y después ejecutar:
+
+```sh
+./mvnw package
+java -jar target/gasto-turistico.jar
+```
+
+Las pruebas cubren los totales de referencia, las combinaciones de filtros, `mes` sin `anio`, la diferencia entre `null` y cero, el contrato HTTP, los errores 400 y los fallos de arranque por número de filas y claves duplicadas. Los tests de dominio cargan y calculan sin arrancar Micronaut.
+
+## Compatibilidad comprobada
+
+- [Micronaut 5 adopta Java 25 como baseline](https://micronaut.io/2026/04/27/micronaut-framework-5-0-with-java-25-baseline/). El proyecto usa la plataforma Micronaut 5.2.10 y compila con `--release 25`.
+- [Vue ofrece soporte TypeScript y recomienda Vite + `vue-tsc`](https://vuejs.org/guide/typescript/overview.html). La configuración parte de `create-vue` oficial y fija las dependencias con `package-lock.json`.
+- [La guía de Vue exige Node `^22.18.0 || >=24.12.0`](https://vuejs.org/guide/quick-start.html); la imagen usa Node 24.12.0 para compilar la web.
