@@ -6,6 +6,7 @@ import { COLORES_GASTO } from '../mapa/estiloMapa'
 
 const props = defineProps<{ zonas: ZonaGasto[] }>()
 const rango = computed(() => rangoDeImportes(props.zonas))
+const sinDatos = computed(() => props.zonas.filter((zona) => zona.importe === null))
 const gradiente = `linear-gradient(to right, ${COLORES_GASTO.join(', ')})`
 </script>
 
@@ -20,9 +21,9 @@ const gradiente = `linear-gradient(to right, ${COLORES_GASTO.join(', ')})`
       </div>
     </template>
     <p v-else>Sin importes para colorear.</p>
-    <p class="sin-datos" data-testid="leyenda-sin-datos">
+    <p v-if="sinDatos.length" class="sin-datos" data-testid="leyenda-sin-datos">
       <span class="muestra-sin-datos" aria-hidden="true"></span>
-      <span class="tachado">40194</span>
+      <span v-for="zona in sinDatos" :key="zona.codigoPostal" class="tachado">{{ zona.codigoPostal }}</span>
       <strong>Sin datos</strong>
     </p>
   </section>
@@ -58,6 +59,7 @@ h2 {
 
 .sin-datos {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
   margin: 0.65rem 0 0;

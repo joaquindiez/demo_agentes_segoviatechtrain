@@ -1,6 +1,6 @@
 # Gasto turístico de Segovia
 
-Aplicación Java 25 + Micronaut 5 que carga los 14.402 registros de gasto turístico en memoria, expone el resumen HTTP y sirve una web Vue 3 + TypeScript. Incluye la base de #2 y el mapa por código postal de #3.
+Aplicación Java 25 + Micronaut 5 que carga los 14.402 registros de gasto turístico en memoria, expone el resumen HTTP y sirve una web Vue 3 + TypeScript. Incluye la base de #2, el mapa por código postal de #3 y los filtros de #4.
 
 ## Arranque con Docker
 
@@ -62,6 +62,12 @@ MapLibre dibuja las 11 geometrías postales y el límite municipal incorporados 
 
 La lista y el mapa comparten la zona seleccionada. La lista admite ratón, Tabulador, Enter, espacio, flechas, Inicio y Fin. La zona 40194 conserva `importe: null` y se presenta como «Sin datos», con trama diagonal y código tachado, nunca como 0 €. El contorno discontinuo y el texto «Seleccionada» hacen que la selección no dependa solo del color.
 
+## Filtros y URL compartible
+
+Año, mes, país y sector se combinan y se guardan en la dirección con los mismos parámetros que la API (`anio`, `mes`, `pais` y `sector`); sin filtros no hay parámetros. Cada cambio es un paso del historial. Un valor no válido se descarta con un aviso y se corrige la dirección. La zona elegida no es un filtro y no se guarda en la dirección.
+
+`web/src/composables/useFiltros.ts` es el único sitio que guarda la selección: `cambiar` admite uno o varios filtros en un solo paso. Las reglas de lectura, escritura y etiquetas están en `web/src/dominio/filtros.ts`; sus valores admitidos deben coincidir con `CatalogoGasto.java`.
+
 ## Carga y reglas de negocio
 
 `datos-segovia/gasto_turistico.csv` se incorpora al JAR y se valida durante el arranque. La aplicación no arranca si:
@@ -99,7 +105,7 @@ npm run build
 java -jar target/gasto-turistico.jar
 ```
 
-Las pruebas cubren los totales de referencia, las combinaciones de filtros, `mes` sin `anio`, la diferencia entre `null` y cero, el contrato HTTP, los errores 400 y los fallos de arranque por número de filas y claves duplicadas. Los tests de dominio cargan y calculan sin arrancar Micronaut. Las pruebas Vue/Vitest cubren el porcentaje de 40001, las 11 zonas, la selección mapa-lista, el teclado, la trama y el tratamiento de 40194 como «Sin datos».
+Las pruebas cubren los totales de referencia, las combinaciones de filtros, `mes` sin `anio`, la diferencia entre `null` y cero, el contrato HTTP, los errores 400 y los fallos de arranque por número de filas y claves duplicadas. Los tests de dominio cargan y calculan sin arrancar Micronaut. Las pruebas Vue/Vitest cubren el porcentaje de 40001, las 11 zonas, la selección mapa-lista, el teclado, la trama, el tratamiento de 40194 como «Sin datos», los filtros, la dirección, el historial y las respuestas tardías.
 
 ## Compatibilidad comprobada
 

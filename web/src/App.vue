@@ -1,17 +1,25 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import FichaZona from './componentes/FichaZona.vue'
+import FiltrosGasto from './componentes/FiltrosGasto.vue'
 import LeyendaGasto from './componentes/LeyendaGasto.vue'
 import ListaZonas from './componentes/ListaZonas.vue'
 import MapaGasto from './componentes/MapaGasto.vue'
 import FuentesDatos from './components/FuentesDatos.vue'
+import { useFiltros } from './composables/useFiltros'
+import { describirFiltros, escribirFiltros } from './dominio/filtros'
 import { anadirPorcentajes, type ResumenGasto } from './dominio/gasto'
 import { formatearImporte } from './dominio/formato'
 
+const AVISO_VACIO = 'No hay registros de gasto para esta selección'
+
+const { filtros, descartados, cambiar, restablecer } = useFiltros()
 const resumen = ref<ResumenGasto>()
 const seleccionada = ref('40001')
 const cargando = ref(true)
 const error = ref(false)
+const anuncio = ref('')
+let ultimaPeticion = 0
 
 const zonas = computed(() =>
   anadirPorcentajes(resumen.value?.zonas ?? [], resumen.value?.total ?? null),
@@ -21,28 +29,52 @@ const zonaSeleccionada = computed(() =>
 )
 const totalFormateado = computed(() => formatearImporte(resumen.value?.total ?? null))
 
-onMounted(async () => {
+async function cargarResumen(consulta: string): Promise<void> {
+  const peticion = ++ultimaPeticion
+  cargando.value = true
+  error.value = false
+  let recibido: ResumenGasto | undefined
   try {
-    const respuesta = await fetch('/api/resumen')
+    const respuesta = await fetch(`/api/resumen${consulta}`)
     if (!respuesta.ok) {
       throw new Error(`La API respondió ${respuesta.status}`)
     }
-    resumen.value = (await respuesta.json()) as ResumenGasto
+    recibido = (await respuesta.json()) as ResumenGasto
   } catch {
-    error.value = true
-  } finally {
-    cargando.value = false
+    recibido = undefined
   }
-})
+  // Una respuesta tardía no puede sustituir a la última selección.
+  if (peticion !== ultimaPeticion) return
+  resumen.value = recibido
+  error.value = !recibido
+  cargando.value = false
+}
+
+async function actualizar(consulta: string): Promise<void> {
+  anuncio.value = ''
+  await cargarResumen(consulta)
+  if (cargando.value || error.value) return
+  const aviso = resumen.value?.total === null ? `. ${AVISO_VACIO}` : ''
+  anuncio.value = `${describirFiltros(filtros.value)}. Total: ${totalFormateado.value}${aviso}`
+}
+
+void cargarResumen(escribirFiltros(filtros.value))
+watch(() => escribirFiltros(filtros.value), actualizar)
 </script>
 
 <template>
   <main>
     <h1>Gasto turístico de Segovia</h1>
-    <p v-if="cargando">Cargando el gasto turístico…</p>
-    <p v-else-if="error" role="alert">No se pudo obtener el gasto turístico.</p>
-    <template v-else>
+    <FiltrosGasto :filtros="filtros" @cambiar="cambiar" @restablecer="restablecer" />
+    <p v-if="descartados.length" class="aviso" role="alert" data-testid="aviso-url">
+      La dirección tenía filtros no válidos y se han descartado: {{ descartados.join(', ') }}.
+    </p>
+    <p class="solo-lectores" role="status" data-testid="anuncio">{{ anuncio }}</p>
+    <p v-if="error" role="alert">No se pudo obtener el gasto turístico.</p>
+    <p v-else-if="!resumen">Cargando el gasto turístico…</p>
+    <div v-else class="resultado" :aria-busy="cargando">
       <p class="total" data-testid="total">Total: <strong>{{ totalFormateado }}</strong></p>
+      <p v-if="resumen.total === null" class="aviso" data-testid="aviso-vacio">{{ AVISO_VACIO }}</p>
       <div class="contenido">
         <section class="visualizacion" aria-label="Mapa y leyenda del gasto">
           <MapaGasto :zonas="zonas" :seleccionada="seleccionada" @seleccionar="seleccionada = $event" />
@@ -53,7 +85,7 @@ onMounted(async () => {
           <ListaZonas :zonas="zonas" :seleccionada="seleccionada" @seleccionar="seleccionada = $event" />
         </aside>
       </div>
-    </template>
+    </div>
     <FuentesDatos />
   </main>
 </template>
@@ -79,6 +111,26 @@ h1 {
 .total strong {
   font-size: 1.4em;
   font-variant-numeric: tabular-nums;
+}
+
+.aviso {
+  padding: 0.65rem 0.85rem;
+  border-left: 0.25rem solid #b45309;
+  background: #fef3c7;
+}
+
+.resultado[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .contenido {
